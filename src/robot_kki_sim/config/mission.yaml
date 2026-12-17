@@ -1,0 +1,21 @@
+mission_node:
+  ros__parameters:
+    use_sim_time: true
+    v_max: 0.8
+    w_max: 1.5
+    hfov: 1.5                # harus sama dengan CAM_HFOV di world_gen.py
+    use_vision_for_gates: true
+    odom_is_relative: true   # false bila odometri sudah dalam frame dunia
+    start_delay: 5.0
+    finish_decel: 0.1          # m/s^2, makin kecil makin gradual
+    finish_touch_speed: 0.12   # m/s saat menyentuh bola
+vision_node:
+  ros__parameters:
+    use_sim_time: true
+    capture_dir: ~/robot_captures
+    min_area_px: 40.0
+viz_node:
+  ros__parameters:
+    use_sim_time: true
+    hfov: 1.5
+    odom_is_relative: true   # samakan dengan mission_node

@@ -1,6 +1,6 @@
-# Project-1 RET502 — `robot_kki_sim` (KKI 2026)
+# Project-1 RET502 — 'Path Planning Implementation Using Gazebo Simulation'
 
-Simulasi **robot darat *differential drive*** dengan **1 kamera depan** menggunakan **ROS 2 Jazzy** dan **Gazebo Harmonic** untuk menjalankan misi otonom KKI 2026 pada arena `30 × 30 meter`.
+Simulasi **robot darat *differential drive*** dengan **1 kamera depan** menggunakan **ROS 2 Jazzy** dan **Gazebo Harmonic** untuk menjalankan misi otonom berdasarkan jalur pada arena KKI 2026 berukuran `30 × 30 meter`.
 
 ## Daftar Isi
 - [Gambaran Umum & Alur Misi](#gambaran-umum--alur-misi)

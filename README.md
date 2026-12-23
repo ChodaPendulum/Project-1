@@ -101,17 +101,17 @@ sudo apt install -y ros-$ROS_DISTRO-ros-gz ros-$ROS_DISTRO-cv-bridge ros-$ROS_DI
 
 ## Cara Menjalankan Simulasi
 
-### Clone Repo ke Directory Local
+Clone Repo ke Directory Local
 ```bash
 git clone https://github.com/USERNAME/NAMA-REPO.git
 ```
 
-### Masuk ke Directory Root Proyek
+Masuk ke Directory Root Proyek
 ```bash
 cd ~/Project-1
 ```
 
-### Build Package dan Jalankan Simulasi
+Build Package dan Jalankan Simulasi
 ```bash
 colcon build --symlink-install
 source install/setup.bash

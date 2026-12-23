@@ -5,14 +5,10 @@ Simulasi **robot darat *differential drive*** dengan **1 kamera depan** mengguna
 ## Daftar Isi
 - [Gambaran Umum & Alur Misi](#gambaran-umum--alur-misi)
 - [Arsitektur Sistem & Node](#arsitektur-sistem--node)
-- [Geometri Arena & Rute (`[invalid URL]`)](#geometri-arena--rute-coursepy)
+- [Geometri Arena & Rute](#geometri-arena--rute-coursepy)
 - [Topik ROS 2 & Visualisasi RViz2](#topik-ros-2--visualisasi-rviz2)
 - [Prasyarat & Instalasi](#prasyarat--instalasi)
 - [Cara Menjalankan Simulasi](#cara-menjalankan-simulasi)
-- [Pengujian Tanpa Gazebo (Unit Test)](#pengujian-tanpa-gazebo-unit-test)
-- [Parameter Konfigurasi Utama](#parameter-konfigurasi-utama)
-- [Dokumentasi Hasil Simulasi](#dokumentasi-hasil-simulasi)
-
 ---
 
 ## Gambaran Umum & Alur Misi
@@ -36,7 +32,7 @@ Paket `robot_kki_sim` terdiri dari modul-modul berikut:
 
 | File / Node | Peran Utama |
 | :--- | :--- |
-| `[invalid URL]` | Sumber kebenaran tunggal untuk geometri arena, posisi 10 gerbang buoy, kotak imaging, *start plane*, 3 bola finish, daftar 21 waypoint, dan konversi `odom_to_world`. |
+| `course.py` | Sumber kebenaran tunggal untuk geometri arena, posisi 10 gerbang buoy, kotak imaging, *start plane*, 3 bola finish, daftar 21 waypoint, dan konversi `odom_to_world`. |
 | `world_gen.py` (`generate_world`) | Generator file SDF 1.9 (`worlds/kki_arena.sdf`) berisi arena, 20 buoy bola (`r = 0.2 m`), kotak hijau & biru, 3 bola finish (`r = 0.25 m`), serta model robot *differential drive* (`TRACK = 0.5 m`, `WHEEL_R = 0.1 m`, kamera `640×480 @ 15 Hz`, `CAM_HFOV = 1.5 rad`). |
 | `vision_node.py` (`vision_node`) | Segmentasi warna HSV + klasifikasi bentuk OpenCV untuk membedakan `buoy_merah`, `buoy_hijau`, `kotak_surface`, `kotak_underwater`, dan `bola_docking`. Mempublikasikan vektor deteksi, overlay *bounding box*, dan menyimpan hasil foto misi. |
 | `mission_node.py` (`mission_node`) | *State machine* misi (`WAIT` → `RUN` → `DONE`) dengan mode `via`, `gate`, `capture`, dan `dock`. Menggabungkan odometri dan *visual servoing* serta profil perlambatan finish. |
@@ -95,6 +91,28 @@ Setiap kontur hasil segmentasi HSV (merah dua rentang *Hue*, hijau, biru) dieval
 - **Gazebo**: Harmonic
 
 Instal dependensi:
+
 ```bash
 sudo apt update
 sudo apt install -y ros-$ROS_DISTRO-ros-gz ros-$ROS_DISTRO-cv-bridge ros-$ROS_DISTRO-rviz2 python3-opencv
+```
+
+---
+
+## Cara Menjalankan Simulasi
+
+### Clone Repo ke Directory Local
+```bash
+git clone https://github.com/USERNAME/NAMA-REPO.git
+```
+
+### Masuk ke Directory Root Proyek
+```bash
+cd ~/Project-1
+```
+
+### Build Package dan Jalankan Simulasi
+```bash
+colcon build --symlink-install
+source install/setup.bash
+ros2 launch robot_kki_sim .sim.launch.py
